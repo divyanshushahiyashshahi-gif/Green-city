@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenCity – Tree Plantation & Oxygen Tracker</title>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="deep.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <style>
+        html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 100px; }
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        /* Certificate Section Styles */
+        #certificates { padding: 40px 0; }
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .certificate-card {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #4CAF50;
+            position: relative;
+        }
+        .certificate-icon { font-size: 48px; color: #4CAF50; }
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: #FF9800;
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Gov Verification Section */
+        #gov-verification {
+            margin-top: 40px;
+            padding: 25px;
+            background: #e8f5e9;
+            border-radius: 12px;
+            border-left: 6px solid #2e7d32;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        #gov-verification h2 { color: #1b5e20; }
+        #gov-verification h3 { color: #2e7d32; }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>GreenCity</span>
+            </div>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#events">Events</a>
+                <a href="#map-section">Map</a>
+                <a href="#oxygen">Oxygen Zones</a>
+                <a href="#warning">Warnings</a>
+                <a href="#upload">Upload</a>
+                <a href="#leaderboard">Leaderboard</a>
+                <a href="#certificates">Certificates</a>
+                <a href="#gov-verification">Data Source</a>
+                <a href="#about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>🌳 Let's Make Your City Greener</h2>
+            <p>Welcome to <b>GreenCity</b> — Track plantation, oxygen levels & improve India's air quality.</p>
+
+            <div class="stats">
+                <div class="stat-card"><i class="fas fa-tree"></i><h3>5,234</h3><p>Trees Planted</p></div>
+                <div class="stat-card"><i class="fas fa-wind"></i><h3>14,560 kg</h3><p>Oxygen Produced</p></div>
+                <div class="stat-card"><i class="fas fa-hands-helping"></i><h3>850</h3><p>Volunteers Joined</p></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- FEATURES -->
+        <section id="features">
+            <h2>Platform Features</h2>
+
+            <div class="features-grid">
+                <div class="feature-card"><i class="fas fa-calendar-check"></i><h3>Event Tracking</h3></div>
+                <div class="feature-card"><i class="fas fa-map-marked-alt"></i><h3>Interactive Map</h3></div>
+                <div class="feature-card"><i class="fas fa-cloud-upload-alt"></i><h3>Upload Proof</h3></div>
+                <div class="feature-card"><i class="fas fa-trophy"></i><h3>Leaderboard</h3></div>
+                <div class="feature-card"><i class="fas fa-leaf"></i><h3>Pollution Impact</h3></div>
+                <div class="feature-card"><i class="fas fa-award"></i><h3>Certificates</h3></div>
+            </div>
+        </section>
+
+        <!-- EVENTS -->
+        <section id="events">
+            <h2>Upcoming Plantation Events</h2>
+
+            <div class="events-grid">
+                <div class="event-card"><h3>🌿 Green Delhi Drive</h3><p>Date: 15 Dec</p><p>Target: 300 Trees</p></div>
+                <div class="event-card"><h3>🌊 Mumbai Coastal Planting</h3><p>Date: 28 Nov</p><p>Target: 150 Trees</p></div>
+                <div class="event-card"><h3>🏞 Pune Urban Tree Mission</h3><p>Date: 2 Dec</p><p>Target: 250 Trees</p></div>
+            </div>
+        </section>
+
+        <!-- MAP -->
+        <section id="map-section">
+            <h2>Tree & Pollution Map</h2>
+            <div id="map"></div>
+            <p>Green = Good Oxygen | Yellow = Medium | Red = Low Oxygen</p>
+        </section>
+
+        <!-- OXYGEN ZONES -->
+        <section id="oxygen">
+            <h2>Oxygen Level Zones</h2>
+
+            <div class="zones-grid">
+                <div class="zone-card zone-high"><h3>High Oxygen</h3><p>Lodhi Garden, Delhi</p></div>
+                <div class="zone-card zone-medium"><h3>Medium Oxygen</h3><p>Thane West, Mumbai</p></div>
+                <div class="zone-card zone-low"><h3>Low Oxygen</h3><p>Anand Vihar, Delhi</p></div>
+            </div>
+        </section>
+
+        <!-- WARNINGS -->
+        <section id="warning">
+            <h2>Environmental Warnings</h2>
+
+            <div class="alert-card alert-critical"><h3>Critical</h3><p>Anand Vihar – Very Low Oxygen</p></div>
+            <div class="alert-card alert-moderate"><h3>Moderate</h3><p>Thane West – Needs Greenery</p></div>
+            <div class="alert-card alert-safe"><h3>Safe</h3><p>Lodhi Garden – High Oxygen</p></div>
+        </section>
+
+        <!-- UPLOAD -->
+        <section id="upload">
+            <h2>Upload Plantation Proof</h2>
+            <form>
+                <label>Event Name</label><input type="text">
+                <label>Tree Species</label><input type="text">
+                <label>Location (Lat, Long)</label><input type="text">
+                <label>Upload Photo</label><input type="file">
+                <button class="btn">Submit</button>
+            </form>
+        </section>
+
+        <!-- LEADERBOARD -->
+        <section id="leaderboard">
+            <h2>Top Volunteers</h2>
+            <table>
+                <tr><th>Rank</th><th>Name</th><th>Trees</th><th>This Month</th></tr>
+                <tr><td>1</td><td>Divyansu</td><td>54</td><td>15</td></tr>
+                <tr><td>2</td><td>Aditi</td><td>42</td><td>12</td></tr>
+                <tr><td>3</td><td>Rohit</td><td>38</td><td>10</td></tr>
+            </table>
+        </section>
+
+        <!-- CERTIFICATES -->
+        <section id="certificates">
+            <h2>Plantation Certificates</h2>
+
+            <div class="certificate-grid">
+
+                <div class="certificate-card">
+                    <div class="badge">TOP PLANTER</div>
+                    <div class="certificate-icon"><i class="fas fa-award"></i></div>
+                    <h3>Certificate of Excellence</h3>
+                    <p>Awarded to <b>Divyansu</b> for planting 15 trees</p>
+                </div>
+
+                <div class="certificate-card">
+                    <div class="certificate-icon"><i class="fas fa-medal"></i></div>
+                    <h3>Green Warrior Award</h3>
+                    <p>Awarded to <b>Aditi</b> – 12 Trees</p>
+                </div>
+
+                <div class="certificate-card">
+                    <div class="certificate-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Eco Champion</h3>
+                    <p>Awarded to <b>Rohit</b> – 10 Trees</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= GOVERNMENT VERIFIED SECTION ================= -->
+        <section id="gov-verification">
+            <h2>✔ Government Verified Data Source</h2>
+
+            <p>
+                GreenCity uses <b>official government environmental datasets</b> to display pollution & oxygen data.
+                This ensures our information is <b>authentic, accurate & legally trusted</b>.
+            </p>
+
+            <h3>📌 Official Government Portals Used</h3>
+            <ul>
+                <li><b>Government Open Data Portal (data.gov.in)</b><br>
+                    <a href="https://data.gov.in" target="_blank">https://data.gov.in</a>
+                </li>
+
+                <li><b>Central Pollution Control Board (CPCB)</b><br>
+                    <a href="https://cpcb.nic.in" target="_blank">https://cpcb.nic.in</a>
+                </li>
+
+                <li><b>Ministry of Environment & Forest (MoEFCC)</b><br>
+                    <a href="https://moef.gov.in" target="_blank">https://moef.gov.in</a>
+                </li>
+            </ul>
+
+            <h3>📄 Dataset Credentials Example</h3>
+            <p style="background:#fff;padding:15px;border-left:4px solid #4caf50;border-radius:8px;">
+                <b>Dataset Name:</b> Air Quality Monitoring  
+                <br><b>Dataset ID:</b> AQI-ENV-INDIA-2025  
+                <br><b>Licence:</b> Government Open Data License – INDIA  
+                <br><b>Publisher:</b> Central Pollution Control Board  
+                <br><b>Update Frequency:</b> Daily / Hourly  
+            </p>
+
+            <h3>📸 Verified Dataset Screenshot</h3>
+            <img src="images/ogd-proof.png" style="width:100%;border-radius:10px;border:3px solid #4caf50;">
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about">
+            <h2>About This Project</h2>
+            <p>Created by <b>Divyansu Shahi</b>. This project encourages tree plantation & oxygen awareness across India.</p>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 GreenCity. Created by <b>Divyansu Shahi</b>.</p>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+
+</body>
+</html>
